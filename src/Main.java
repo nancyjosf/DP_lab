@@ -1,11 +1,19 @@
 public class Main {
     public static void main(String[] args) {
-        LibraryService AlexLibrary = new LibraryService();// Singleton
-        AlexLibrary .addBook(new Book("Harry Potter"));
-        AlexLibrary .addBook(new Book("Lord of the Rings"));
+        // 1. Setup Dependencies
+        Printer printer = new ConsolePrinter();
+        NotificationService notifier = msg -> System.out.println("[Alert] " + msg);
+        BookRepository repo = new InMemoryRepository();
+        
+        LibraryService library = LibraryService.getInstance(repo, notifier);
 
-        User user = new User("John",true);
+        repo.add(BookFactory.createBook("ebook", "Effective Java", printer));
+        repo.add(BookFactory.createBook("physical", "Clean Architecture", printer));
 
+        User nancy = new User.UserBuilder("Nancy")
+                             .setPremium(false)
+                             .build();
 
+        library.processBorrow("Effective Java", nancy); 
     }
 }

@@ -1,10 +1,10 @@
 public class HistoricalBook extends Book {
-    public HistoricalBook(String title) {
-        super(title);
+    public HistoricalBook(String title, Printer printer) {
+        super(title, printer);
     }
-    @Override
-    public void borrowBook(User user) {
-        System.out.println("Historical Book: "+super.getTitle() + " has been borrowed by " + user.getName() + ".");
 
+    @Override
+    public String getBookType() {
+        return "Historical Book";
     }
- }
+}

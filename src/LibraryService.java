@@ -1,39 +1,28 @@
-import java.util.ArrayList;
-import java.util.List;
-
 public class LibraryService {
-    private LibraryService instance;
-    private List<Book> books = new ArrayList<>();
+    private static LibraryService instance;
+    private final BookRepository repo;
+    private final BorrowingProxy proxy;
 
-    LibraryService(){
-
+    private LibraryService(BookRepository repo, NotificationService notifier) {
+        this.repo = repo;
+        this.proxy = new BorrowingProxy(notifier);
     }
+
+    public static synchronized LibraryService getInstance(BookRepository repo, NotificationService notifier) {
+        if (instance == null) {
+            instance = new LibraryService(repo, notifier);
+        }
+        return instance;
+    }
+
     public void addBook(Book book) {
-        books.add(book);
+        repo.add(book);
     }
 
-    public Book findBook(String title) {
-        for (Book book : books) {
-            if (book.getTitle().equalsIgnoreCase(title)) {
-                return book;
-            }
-        }
-        return null;
-    }
-
-    public void borrowBook(String title,User user) {
-        Book book = findBook(title);
+    public void processBorrow(String title, User user) {
+        Book book = repo.findByTitle(title);
         if (book != null) {
-            book.borrowBook(user);
-        } else {
-            System.out.println("Book not found.");
-        }
-    }
-
-    public void returnBook(String title) {
-        Book book = findBook(title);
-        if (book != null) {
-            book.returnBook();
+            proxy.attemptBorrow(book, user);
         } else {
             System.out.println("Book not found.");
         }
