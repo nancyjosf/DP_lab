@@ -2,7 +2,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class InMemoryRepository implements BookRepository {
-    private List<Book> books = new ArrayList<>();
+    private final List<Book> books = new ArrayList<>();
 
     @Override
     public void add(Book book) { books.add(book); }

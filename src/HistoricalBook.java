@@ -1,6 +1,6 @@
 public class HistoricalBook extends Book {
-    public HistoricalBook(String title, Printer printer) {
-        super(title, printer);
+    public HistoricalBook(String title) {
+        super(title);
     }
 
     @Override

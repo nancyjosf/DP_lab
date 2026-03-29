@@ -1,11 +1,9 @@
 public abstract class Book implements Borrowable {
     protected String title;
     protected boolean isAvailable = true;
-    protected Printer printer;
 
-    public Book(String title, Printer printer) {
+    public Book(String title) {
         this.title = title;
-        this.printer = printer;
     }
 
     public String getTitle() { return title; }

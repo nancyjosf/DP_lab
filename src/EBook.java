@@ -1,5 +1,5 @@
 public class EBook extends Book {
-    public EBook(String title, Printer printer) { super(title, printer); }
+    public EBook(String title) { super(title); }
     @Override public String getBookType() { return "E-Book"; }
 
     @Override

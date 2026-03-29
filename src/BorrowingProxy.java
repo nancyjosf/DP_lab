@@ -1,5 +1,5 @@
 public class BorrowingProxy {
-    private NotificationService notifier;
+    private final NotificationService notifier;
 
     public BorrowingProxy(NotificationService notifier) {
         this.notifier = notifier;
